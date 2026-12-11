@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotherMeta — Widget Test Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header img {
+      height: 36px;
+      width: auto;
+    }
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+    }
+    main {
+      max-width: 900px;
+      margin: 64px auto;
+      padding: 0 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    p {
+      font-size: 17px;
+      color: #475569;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://mothermeta.com/wp-content/themes/mothermeta-theme/assets/img/logo.png" alt="MotherMeta" />
+    <nav>
+      <span>Solutions</span>
+      <span>ERP &amp; AI</span>
+      <span>About</span>
+      <span>Contact</span>
+    </nav>
+  </header>
+
+  <main>
+    <span class="badge">Local Widget Test Site</span>
+    <h1>Enterprise Technology &amp; AI Consulting</h1>
+    <p>
+      This is a standalone HTML test page simulating <strong>mothermeta.com</strong>.
+      Click the floating <strong>Talk to Ananya</strong> button in the bottom-right corner to test the Voice AI widget.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>ERP Implementation</h3>
+        <p>SAP Business One, SAP S/4HANA, Odoo, ERPNext, and Infor LN consulting and support.</p>
+      </div>
+      <div class="card">
+        <h3>AI &amp; Voice Automation</h3>
+        <p>Intelligent enterprise voice agents and workflow automation powered by Pravakta.ai.</p>
+      </div>
+      <div class="card">
+        <h3>Custom Software</h3>
+        <p>Tailored web, mobile, and enterprise integrations built for scale and security.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Local test: uses localhost:3003; swap to https://control-hardwood-rage.ngrok-free.dev/widget.js to test via ngrok -->
+  <script src="http://localhost:3003/widget.js" defer></script>
+</body>
+</html>
