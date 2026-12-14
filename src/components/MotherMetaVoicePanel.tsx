@@ -500,7 +500,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
               if (connectionId !== activeConnectionIdRef.current) return;
               sessionRef.current = session;
 
-              const greetingText = `User connected. Greet the visitor warmly in natural Indian English as Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor. Opening greeting: "${mothermetaAgent.greeting}". Keep it natural, welcoming, and concise.`;
+              const greetingText = `User connected. Speak in a warm, natural Indian female voice and Indian English accent (never American or British). Greet the visitor warmly as Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor. Opening greeting: "${mothermetaAgent.greeting}". Keep it natural, welcoming, and concise.`;
               try {
                 session.sendRealtimeInput({ text: greetingText });
               } catch (e) {

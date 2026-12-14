@@ -16,7 +16,7 @@ export const mothermetaAgent: AgentDef = {
   languages: 'English / Hindi',
   icon: <Building2 className="w-5 h-5" />,
   accentHex: '#4F46E5',
-  voiceName: 'Aoede',
+  voiceName: 'Kore',
   systemInstruction: MOTHERMETA_SPEECH_DNA,
   greeting: MOTHERMETA_OPENING_GREETING,
 };
