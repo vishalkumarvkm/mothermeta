@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import QRCode from "qrcode";
-import { Download, QrCode, ExternalLink } from "lucide-react";
+import { Download, QrCode } from "lucide-react";
 
 export default function QrGeneratorPage() {
   const [targetUrl, setTargetUrl] = useState("https://tmltest.online/mothermeta/?autostart=1");
@@ -75,37 +75,14 @@ export default function QrGeneratorPage() {
           )}
         </div>
 
-        <div className="text-left mb-5">
-          <label className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1.5">
-            Target URL
-          </label>
-          <input
-            type="url"
-            value={targetUrl}
-            onChange={(e) => setTargetUrl(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            onClick={handleDownload}
-            disabled={!qrDataUrl}
-            className="flex-1 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-sm px-5 py-3 rounded-full shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Download className="w-4 h-4" />
-            <span>Download PNG</span>
-          </button>
-          <a
-            href={targetUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm px-5 py-3 rounded-full transition-all flex items-center justify-center gap-2"
-          >
-            <ExternalLink className="w-4 h-4" />
-            <span>Test Link</span>
-          </a>
-        </div>
+        <button
+          onClick={handleDownload}
+          disabled={!qrDataUrl}
+          className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-semibold text-sm px-5 py-3 rounded-full shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <Download className="w-4 h-4" />
+          <span>Download PNG</span>
+        </button>
       </div>
     </div>
   );
