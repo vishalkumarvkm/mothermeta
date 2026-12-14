@@ -73,6 +73,13 @@ function parseSpokenPhoneNumber(phone: string): string {
   return result;
 }
 
+function getApiUrl(path: string): string {
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/mothermeta')) {
+    return `/mothermeta${path}`;
+  }
+  return path;
+}
+
 const GEMINI_LIVE_MODEL = "gemini-3.1-flash-live-preview";
 const OUTPUT_SAMPLE_RATE = 24000;
 const INPUT_SAMPLE_RATE = 16000;
@@ -257,7 +264,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
     const endTime = Date.now();
     const durationSecs = startTime ? (endTime - startTime) / 1000 : 0;
 
-    fetch('/api/web-transcript', {
+    fetch(getApiUrl('/api/web-transcript'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -423,7 +430,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
 
     let sessionToken: string;
     try {
-      const response = await fetch('/api/voice/token');
+      const response = await fetch(getApiUrl('/api/voice/token'));
       const data = await response.json();
       if (data.error) throw new Error(data.error);
       sessionToken = data.token;
@@ -585,7 +592,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
                   const firstName = names[0];
                   const lastName = names.length > 1 ? names.slice(1).join(" ") : "";
 
-                  const res = await fetch("/api/contact", {
+                  const res = await fetch(getApiUrl("/api/contact"), {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
