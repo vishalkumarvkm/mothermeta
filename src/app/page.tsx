@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Play } from "lucide-react";
 import MotherMetaVoicePanel from "@/components/MotherMetaVoicePanel";
 
 export default function HomePage() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("autostart") === "1" || params.get("open") === "1") {
+      setIsOpen(true);
+    }
+  }, []);
 
   return (
     <div className="min-h-screen min-h-[100dvh] bg-slate-50 flex flex-col justify-end md:justify-center items-center overflow-hidden relative select-none p-0 md:p-4">
