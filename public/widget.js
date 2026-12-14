@@ -10,11 +10,17 @@
   var appUrl = (currentScript && currentScript.getAttribute('data-app-url')) || '';
   if (!appUrl && currentScript && currentScript.src) {
     try {
-      appUrl = new URL(currentScript.src).origin;
+      var parsed = new URL(currentScript.src);
+      var basePath = parsed.pathname.replace(/\/widget\.js$/i, '');
+      appUrl = parsed.origin + basePath;
     } catch (e) {}
   }
   if (!appUrl) return;
   appUrl = appUrl.replace(/\/+$/, '');
+  var appOrigin = appUrl;
+  try {
+    appOrigin = new URL(appUrl).origin;
+  } catch (e) {}
 
   function init() {
     var host = document.createElement('div');
@@ -145,7 +151,7 @@
     });
 
     window.addEventListener('message', function (event) {
-      if (event.origin === appUrl && event.data && event.data.type === 'MOTHERMETA_WIDGET_CLOSE') {
+      if (event.origin === appOrigin && event.data && event.data.type === 'MOTHERMETA_WIDGET_CLOSE') {
         toggle(false);
       }
     });
