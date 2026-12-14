@@ -126,6 +126,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
   const [state, setState] = useState<VoiceState>('idle');
   const [connectionError, setConnectionError] = useState<string | null>(null);
   const [actionToast, setActionToast] = useState<string | null>(null);
+  const [audioSuspended, setAudioSuspended] = useState(false);
 
   const wakeLockRef = useRef<any>(null);
   const playbackCtxRef = useRef<AudioContext | null>(null);
@@ -193,7 +194,13 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
       actualPlaybackRateRef.current = playbackCtxRef.current!.sampleRate;
     }
     if (playbackCtxRef.current!.state === 'suspended') {
-      await playbackCtxRef.current!.resume();
+      setAudioSuspended(true);
+      await Promise.race([
+        playbackCtxRef.current!.resume().then(() => setAudioSuspended(false)).catch(() => {}),
+        new Promise<void>((resolve) => setTimeout(resolve, 250)),
+      ]);
+    } else {
+      setAudioSuspended(false);
     }
     return playbackCtxRef.current!;
   };
@@ -413,9 +420,10 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
     setState('connecting');
     setConnectionError(null);
 
-    try { await ensurePlaybackCtx(); } catch (_) {}
-
     try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error('Microphone API unavailable');
+      }
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         video: false
@@ -423,10 +431,12 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
       micStreamRef.current = stream;
     } catch (err: any) {
       setState('error');
-      setConnectionError('Microphone access denied. Please allow microphone permissions.');
+      setConnectionError('Microphone permission is required. Tap below to allow microphone access.');
       connectingRef.current = false;
       return;
     }
+
+    try { await ensurePlaybackCtx(); } catch (_) {}
 
     let sessionToken: string;
     try {
@@ -781,6 +791,11 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
 
   return (
     <div
+      onPointerDown={() => {
+        if (playbackCtxRef.current?.state === 'suspended') {
+          playbackCtxRef.current.resume().then(() => setAudioSuspended(false)).catch(() => {});
+        }
+      }}
       className={
         embedded
           ? "fixed inset-0 z-50 flex items-center justify-center bg-white"
@@ -877,10 +892,39 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
             )}
           </div>
 
+          {audioSuspended && (state === 'listening' || state === 'speaking') && (
+            <button
+              type="button"
+              onClick={() => {
+                playbackCtxRef.current?.resume().then(() => setAudioSuspended(false)).catch(() => {});
+              }}
+              className="mt-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm transition-all cursor-pointer"
+            >
+              Tap to Enable Speaker Audio
+            </button>
+          )}
+
           {connectionError && (
-            <div className="mt-3 text-xs text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>{connectionError}</span>
+            <div className="mt-3 flex flex-col items-center gap-3">
+              <div className="text-xs text-rose-600 bg-rose-50 px-3 py-2 rounded-lg border border-rose-200 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>{connectionError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const AudioCtxClass = window.AudioContext || (window as any).webkitAudioContext;
+                    const ctx = new AudioCtxClass({ latencyHint: 'playback' });
+                    ctx.resume().catch(() => {});
+                    (window as any).__primedAudioContext = ctx;
+                  } catch (_) {}
+                  startConnection();
+                }}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer"
+              >
+                Allow Microphone &amp; Connect
+              </button>
             </div>
           )}
         </div>
