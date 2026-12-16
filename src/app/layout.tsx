@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Ananya — MotherMeta AI | Enterprise Technology Consultant",
   description:
-    "Talk to Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor powered by Pravakta.ai.",
+    "Talk to Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor.",
 };
 
 export default function RootLayout({

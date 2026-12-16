@@ -830,7 +830,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
                   MotherMeta AI
                 </span>
               </div>
-              <p className="text-xs text-slate-500 font-medium">Enterprise Technology Consultant • Pravakta.ai</p>
+              <p className="text-xs text-slate-500 font-medium">Enterprise Technology Consultant</p>
             </div>
           </div>
           <button
@@ -933,7 +933,7 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
         <div className="px-5 py-4 sm:py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>Powered by Pravakta.ai</span>
+            <span>MotherMeta Private Limited</span>
           </div>
         </div>
       </motion.div>

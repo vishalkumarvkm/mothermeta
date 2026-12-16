@@ -50,14 +50,14 @@ export async function POST(req: Request) {
     });
 
     const mailOptionsInternal = {
-      from: `"MotherMeta AI via Pravakta" <${process.env.EMAIL_USER}>`,
+      from: `"MotherMeta AI" <${process.env.EMAIL_USER}>`,
       to: MOTHERMETA_LEAD_RECIPIENTS,
       subject: `New MotherMeta Lead: ${firstName} ${lastName}${companyName && companyName !== 'Not Specified' ? ` (${companyName})` : ''}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; color: #1e293b;">
           <div style="border-bottom: 2px solid #4f46e5; padding-bottom: 12px; margin-bottom: 18px;">
             <h2 style="margin: 0; color: #1e1b4b;">New MotherMeta AI Lead Captured (Ananya)</h2>
-            <p style="margin: 4px 0 0 0; font-size: 12px; color: #64748b;">Sent via Pravakta.ai Enterprise Voice Infrastructure</p>
+            <p style="margin: 4px 0 0 0; font-size: 12px; color: #64748b;">MotherMeta Enterprise Voice Assistant</p>
           </div>
           <p><strong>Full Name:</strong> ${firstName} ${lastName}</p>
           <p><strong>Business Email:</strong> ${email}</p>
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
     };
 
     const mailOptionsUser = {
-      from: `"MotherMeta AI | Pravakta.ai" <${process.env.EMAIL_USER}>`,
+      from: `"MotherMeta AI" <${process.env.EMAIL_USER}>`,
       to: email,
       subject: "Thank You for Connecting with MotherMeta",
       html: `
@@ -89,7 +89,7 @@ export async function POST(req: Request) {
             <p style="margin: 4px 0;"><strong>Product / Service:</strong> ${productOrService || industry || 'Enterprise Technology Consulting'}</p>
             <p style="margin: 4px 0;"><strong>Requirement:</strong> ${requirement || additionalInfo || 'General Consultation'}</p>
           </div>
-          <p style="margin-top: 24px;">Warm regards,<br /><strong>MotherMeta Private Limited</strong><br /><span style="font-size: 12px; color: #64748b;">Powered by Pravakta.ai Enterprise Voice Infrastructure</span></p>
+          <p style="margin-top: 24px;">Warm regards,<br /><strong>MotherMeta Private Limited</strong></p>
         </div>
       `,
     };

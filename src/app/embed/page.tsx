@@ -69,7 +69,7 @@ export default function EmbedVoicePage() {
         </h1>
 
         <p className="text-xs sm:text-sm text-slate-500 mb-7 leading-relaxed max-w-xs">
-          Speak with Ananya in English or Hindi about ERP implementation, AI automation, custom software, cybersecurity, and Pravakta.ai voice solutions.
+          Speak with Ananya in English or Hindi about ERP implementation, AI automation, custom software, cybersecurity, and AI voice solutions.
         </p>
 
         <button
@@ -84,7 +84,7 @@ export default function EmbedVoicePage() {
       {/* Footer */}
       <div className="px-4 py-3 border-t border-slate-100 bg-slate-50/50 text-center shrink-0">
         <p className="text-[11px] text-slate-400 font-medium">
-          Powered by <span className="text-slate-600 font-semibold">Pravakta.ai</span>
+          <span className="text-slate-600 font-semibold">MotherMeta Private Limited</span>
         </p>
       </div>
 

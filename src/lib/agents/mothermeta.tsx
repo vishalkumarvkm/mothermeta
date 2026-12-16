@@ -12,7 +12,7 @@ export const mothermetaAgent: AgentDef = {
   agentName: 'Ananya',
   role: 'Enterprise Technology Consultant & AI Solutions Advisor',
   tagline:
-    "Talk to Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor powered by Pravakta.ai",
+    "Talk to Ananya, MotherMeta's AI Enterprise Technology Consultant & AI Solutions Advisor",
   languages: 'English / Hindi',
   icon: <Building2 className="w-5 h-5" />,
   accentHex: '#4F46E5',

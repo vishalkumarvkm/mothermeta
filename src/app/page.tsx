@@ -29,7 +29,7 @@ export default function HomePage() {
             <span className="hidden sm:inline-block h-5 w-px bg-slate-200" />
             <div className="flex flex-col text-left">
               <span className="text-xs font-bold text-[#202124] tracking-tight">MotherMeta AI</span>
-              <span className="text-[10px] text-[#5F6368] font-semibold tracking-normal">Powered by Pravakta.ai</span>
+              <span className="text-[10px] text-[#5F6368] font-semibold tracking-normal">Enterprise Technology Consultant</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -54,7 +54,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-sm md:text-base text-[#5F6368] mb-8 font-medium leading-relaxed max-w-lg">
-            MotherMeta&apos;s AI Enterprise Technology Consultant &amp; AI Solutions Advisor. Ask in English or Hindi about ERP implementation, AI automation, custom software, cybersecurity, and Pravakta.ai voice solutions.
+            MotherMeta&apos;s AI Enterprise Technology Consultant &amp; AI Solutions Advisor. Ask in English or Hindi about ERP implementation, AI automation, custom software, cybersecurity, and AI voice solutions.
           </p>
 
           <button
