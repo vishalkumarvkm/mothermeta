@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { X, ShieldCheck, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { X, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GoogleGenAI, Modality, Type as SchemaType } from "@google/genai";
 import { mothermetaAgent } from '@/lib/agents/mothermeta';
@@ -929,13 +929,6 @@ export default function MotherMetaVoicePanel({ isOpen, onClose, embedded = false
           )}
         </div>
 
-        {/* Footer */}
-        <div className="px-5 py-4 sm:py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>MotherMeta Private Limited</span>
-          </div>
-        </div>
       </motion.div>
     </div>
   );

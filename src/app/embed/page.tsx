@@ -81,13 +81,6 @@ export default function EmbedVoicePage() {
         </button>
       </main>
 
-      {/* Footer */}
-      <div className="px-4 py-3 border-t border-slate-100 bg-slate-50/50 text-center shrink-0">
-        <p className="text-[11px] text-slate-400 font-medium">
-          <span className="text-slate-600 font-semibold">MotherMeta Private Limited</span>
-        </p>
-      </div>
-
       {/* Embedded Voice Panel */}
       <MotherMetaVoicePanel
         isOpen={isOpen}
